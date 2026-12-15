@@ -1,0 +1,47 @@
+# ============================================
+# RAG 知识库问答系统 - .gitignore
+# 防止 .env（含 API Key）、向量库、虚拟环境等被提交到 git
+# ============================================
+
+# 密钥与环境配置（严禁提交）
+.env
+.env.local
+
+# 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 向量库（FAISS 索引与元数据，运行时生成）
+vector_db/
+*.faiss
+chunks.json
+
+# 运行日志与临时文件
+*_log.txt
+*_log.log
+*.log
+*_test.py
+_*.py
+
+# 知识库原始文档（体积大且因人而异，由使用者自行放入）
+data/
+
+# IDE
+.idea/
+.vscode/
+
+# 临时备份与预览文件
+*.bak
+ui_preview.html
+
+# 会话记录（含问答内容）
+sessions.json
+
+# 系统文件
+.DS_Store
+Thumbs.db

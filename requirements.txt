@@ -1,0 +1,54 @@
+# ============================================================
+# RAG 知识库问答系统 - 核心依赖
+# 环境：Python 3.10（Windows 兼容）
+# 安装：py -3.10 -m pip install -r requirements.txt
+# ============================================================
+
+# RAG 框架（LangChain 0.2 系列，版本锁：避免升级破坏链路）
+langchain>=0.2.0,<0.3.0
+langchain-community>=0.2.0,<0.3.0
+langchain-text-splitters>=0.2.0,<0.3.0
+langchain-openai>=0.1.0,<0.2.0
+
+# 文档解析
+pypdf>=4.0.0
+
+# 向量模型 / 向量库 / 关键词检索 / 重排模型
+# 注意：torch 由 sentence-transformers 自动安装。Windows 上建议先手动装 CPU 版再装本文件：
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+# （torch 2.14+ 新版在部分 Windows 10 系统上有 DLL 初始化失败问题，2.6.0 稳定可用）
+sentence-transformers>=2.7.0,<3.0.0
+faiss-cpu>=1.8.0,<1.10.0
+rank-bm25>=0.2.2
+
+# 大模型 API（OpenAI 兼容协议，对接 DeepSeek / 通义千问）
+openai>=1.30.0
+
+# 前端
+# 版本组合（务必一起锁，直接关系能否启动）：
+#   gradio 4.36.0 + fastapi 0.111.0 + starlette 0.37.2 + pydantic 2.10.6
+#   踩坑记录：
+#   - gradio 4.44.1 在 fastapi/starlette 新版组合下 API schema 生成崩溃
+#     （TypeError: argument of type 'bool' is not iterable）
+#   - fastapi>=0.112 / starlette>=0.38 的 TemplateResponse 签名变更会让 gradio
+#     把 context dict 误当模板名传给 jinja2（unhashable type: 'dict'），
+#     首页 500 → gradio 误判 localhost 不可访问，必须配旧版 fastapi/starlette
+#   - pydantic 2.13+ 与 gradio 4.x 的 JSON schema 生成不兼容，需 2.10.x
+#   - gradio 4.36 的 Chatbot 无 type 参数（默认即 tuples 格式）
+gradio==4.36.0
+fastapi==0.111.0
+starlette==0.37.2
+pydantic==2.10.6
+
+# 工具
+python-dotenv>=1.0.0
+numpy>=1.26.0
+
+# ============================================================
+# 说明
+# - 首次运行会自动下载 bge-base-zh-v1.5 与 bge-reranker-base（共约 2.2G），
+#   建议预留 10G 磁盘空间；网络不稳定时可先设置镜像：
+#   set HF_ENDPOINT=https://hf-mirror.com
+# - 量化评估（evaluate/ragas_eval.py）依赖 ragas，体积大且与 langchain
+#   版本耦合，单独放在 requirements-eval.txt，按需安装，不影响主链路
+# ============================================================
