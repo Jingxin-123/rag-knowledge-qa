@@ -27,8 +27,11 @@ VECTOR_DIR = os.getenv("VECTOR_DIR", os.path.join(BASE_DIR, "vector_db"))
 EVAL_DIR = os.getenv("EVAL_DIR", os.path.join(BASE_DIR, "evaluate"))
 
 # ---------- 模型 ----------
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-base-zh-v1.5")
-RERANK_MODEL = os.getenv("RERANK_MODEL", "BAAI/bge-reranker-base")
+# *_ID 为原始模型名，仅用于界面展示；*_MODEL 可能被解析成本地快照绝对路径，不应外露。
+EMBEDDING_MODEL_ID = os.getenv("EMBEDDING_MODEL", "BAAI/bge-base-zh-v1.5")
+RERANK_MODEL_ID = os.getenv("RERANK_MODEL", "BAAI/bge-reranker-base")
+EMBEDDING_MODEL = EMBEDDING_MODEL_ID
+RERANK_MODEL = RERANK_MODEL_ID
 
 
 def _resolve_local_model(model_name: str) -> str:

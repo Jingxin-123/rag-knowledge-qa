@@ -28,7 +28,7 @@ import gradio as gr
 from langchain_core.documents import Document
 
 try:  # 包方式导入
-    from .config import DATA_DIR
+    from .config import DATA_DIR, EMBEDDING_MODEL_ID, LLM_MODEL, RERANK_MODEL_ID
     from .chunker import TextChunker
     from .embedding import EmbeddingIndex
     from .loader import DocumentLoader
@@ -36,13 +36,18 @@ try:  # 包方式导入
     from .reranker import Reranker
     from .retriever import HybridRetriever
 except ImportError:  # 脚本方式运行（python src/app.py）
-    from config import DATA_DIR
+    from config import DATA_DIR, EMBEDDING_MODEL_ID, LLM_MODEL, RERANK_MODEL_ID
     from chunker import TextChunker
     from embedding import EmbeddingIndex
     from loader import DocumentLoader
     from llm_chat import LLMChat
     from reranker import Reranker
     from retriever import HybridRetriever
+
+# 界面展示用的模型名。取原始模型 ID 的最后一段，避免把解析后的本地快照绝对路径显示到页面上。
+_LLM_LABEL = LLM_MODEL or "未配置（见 .env）"
+_EMB_LABEL = EMBEDDING_MODEL_ID.split("/")[-1]
+_RERANK_LABEL = RERANK_MODEL_ID.split("/")[-1]
 
 # 全局流水线（懒加载，避免启动即下载模型）
 _pipeline = None
@@ -356,7 +361,7 @@ WELCOME_HTML = (
     '<div class="empty-state">'
     '<div class="empty-logo">📚</div>'
     '<div class="empty-title">你好，我是知识库问答助手</div>'
-    '<div class="empty-sub">基于已上传的 Java 知识库回答问题，支持多轮追问、引用溯源与拒答</div>'
+    '<div class="empty-sub">基于已上传的知识库回答问题，支持多轮追问、引用溯源与拒答</div>'
     '<div class="rec-cards">'
     f'<button class="rec-card" {_send_quick_js("HashMap 的原理是什么？")}>'
     '<span class="rec-ico">🗺️</span>HashMap 的原理</button>'
@@ -873,7 +878,7 @@ def build_demo() -> gr.Blocks:
                         elem_classes="brand-wrap",
                     )
                 gr.Markdown(
-                    "模型：Doubao-Seed-1.6-Flash ｜ 向量：bge-base-zh-v1.5 ｜ 重排：bge-reranker-base",
+                    f"模型：{_LLM_LABEL} ｜ 向量：{_EMB_LABEL} ｜ 重排：{_RERANK_LABEL}",
                     elem_classes="topbar-info",
                 )
             with gr.Row(equal_height=False, elem_id="main-wrap"):
@@ -898,9 +903,9 @@ def build_demo() -> gr.Blocks:
                     )
                     with gr.Accordion("系统信息", open=False):
                         gr.Markdown(
-                            "- 模型：火山方舟（DeepSeek）\n"
-                            "- 向量：bge-base-zh-v1.5\n"
-                            "- 重排：bge-reranker-base\n"
+                            f"- 模型：{_LLM_LABEL}\n"
+                            f"- 向量：{_EMB_LABEL}\n"
+                            f"- 重排：{_RERANK_LABEL}\n"
                             "- 会话记录保存在项目根目录 sessions.json"
                         )
 
