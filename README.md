@@ -1,5 +1,7 @@
 # Hybrid-Retrieval RAG Knowledge Base QA
 
+**English** · [简体中文](README.zh-CN.md)
+
 A retrieval-augmented generation system for Chinese document collections. It combines **dense vector search** with **BM25 keyword search**, narrows the candidate set with a **cross-encoder reranker**, and answers through any OpenAI-compatible LLM — with **inline citations** and an explicit **refusal path** when the knowledge base has nothing relevant.
 
 Built on Python 3.10 · LangChain 0.2 · bge-base-zh-v1.5 · bge-reranker-base · FAISS · rank-bm25 · Gradio 4.36
@@ -160,6 +162,7 @@ Every knob lives in `src/config.py` and is overridable from `.env`.
 ├── start.bat                # one-click launch on Windows
 ├── clean_stale.bat          # removes leftovers from pip upgrades in .venv
 ├── spec.md                  # requirements and acceptance criteria
+├── README.zh-CN.md          # Chinese README
 └── .env.example             # configuration template
 ```
 
